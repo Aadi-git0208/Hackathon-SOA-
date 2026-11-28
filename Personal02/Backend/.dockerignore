@@ -1,4 +1,5 @@
 medicurex-*/
+.metadata/
 target
 .git
 .gitignore

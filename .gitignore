@@ -5,3 +5,7 @@ node_modules/
 *.log
 dist/
 build/
+target/
+**/target/
+.metadata/
+**/.metadata/

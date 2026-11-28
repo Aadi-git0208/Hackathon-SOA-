@@ -33,45 +33,46 @@ spring:
         # Existing Identity/Auth service. spring.application.name is medicurex-auth.
         # No StripPrefix: AuthController already serves /api/auth/**
         - id: identity-service
-          uri: lb://medicurex-auth
+          uri: ${AUTH_SERVICE_URI:lb://medicurex-auth}
           predicates:
             - Path=/api/auth/**
         # Future services — these IDs must match each service's spring.application.name.
         # Requests fail with 503 until the service registers with Eureka.
         - id: profile-service
-          uri: lb://profile-service
+          uri: ${PROFILE_SERVICE_URI:lb://profile-service}
           predicates:
             - Path=/api/profiles/**
         - id: appointment-service
-          uri: lb://appointment-service
+          uri: ${APPOINTMENT_SERVICE_URI:lb://appointment-service}
           predicates:
             - Path=/api/appointments/**
         - id: chat-service
-          uri: lb://chat-service
+          uri: ${CHAT_SERVICE_URI:lb://chat-service}
           predicates:
             - Path=/api/chat/**
         - id: prescription-service
-          uri: lb://prescription-service
+          uri: ${PRESCRIPTION_SERVICE_URI:lb://prescription-service}
           predicates:
             - Path=/api/prescriptions/**
         - id: pharmacy-service
-          uri: lb://pharmacy-service
+          uri: ${PHARMACY_SERVICE_URI:lb://pharmacy-service}
           predicates:
             - Path=/api/medicines/**
         - id: order-service
-          uri: lb://order-service
+          uri: ${ORDER_SERVICE_URI:lb://order-service}
           predicates:
             - Path=/api/orders/**
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 eureka:
   client:
+    enabled: ${EUREKA_CLIENT_ENABLED:true}
     service-url:
       defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
-    register-with-eureka: true
-    fetch-registry: true
+    register-with-eureka: ${EUREKA_CLIENT_ENABLED:true}
+    fetch-registry: ${EUREKA_CLIENT_ENABLED:true}
   instance:
     prefer-ip-address: ${EUREKA_INSTANCE_PREFER_IP_ADDRESS:false}
     hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
