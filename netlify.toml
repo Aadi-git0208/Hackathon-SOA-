@@ -1,0 +1,19 @@
+# The deployable site is the Vite + React app in Personal02/Frontend.
+# (Personal02/Backend holds Spring Boot services that run separately, outside Netlify.)
+[build]
+  base = "Personal02/Frontend"
+  # The project has no lockfile, so dependencies are installed explicitly
+  # (including devDependencies, where Vite lives) before building.
+  command = "npm install --include=dev --no-audit --no-fund && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 7 requires Node 20.19+ / 22.12+; matches the project's Dockerfile (node:22).
+  NODE_VERSION = "22"
+
+# The app uses React Router's BrowserRouter, so deep links like /login or
+# /patient/... must fall back to index.html (same as try_files in nginx.conf).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
